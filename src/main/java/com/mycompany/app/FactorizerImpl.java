@@ -52,6 +52,9 @@ public class FactorizerImpl implements Factorizer {
 
     @Override
     public List<Long> factorize(Long n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("illegal negative parameter: n");
+        }
         List<Long> factors = new ArrayList<>();
         for (long i = 2; i <= n; i++) {
             while (n % i == 0) {
