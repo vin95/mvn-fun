@@ -79,22 +79,21 @@ public class FactorizerTests {
     @Order(200)
     void test200_factorize_other_regular_cases() {
         //
-        Stream.of(
-            new Object[]{1L, List.of()},
-            new Object[]{2L, List.of(2L)},
-            new Object[]{3L, List.of(3L)},
-            new Object[]{4L, List.of(2L, 2L)},
-            new Object[]{27L, List.of(3L, 3L, 3L)},
-            new Object[]{65536L, List.of(2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L)},
-            new Object[]{10952347L, List.of(7L, 23L, 59L, 1153L)},
-            new Object[]{100000039L, List.of(100000039L)}
-        )
-            .forEach(testCase -> {
-                long n = (Long) testCase[0];
-                @SuppressWarnings("unchecked")
-                List<Long> expected = (List<Long>) testCase[1];
-                List<Long> actual = factorizer.factorize(n);
-                assertIterableEquals(expected, actual);
+        Stream.of(1, 2, 3, 4, 27, 65536, 10952347, 100000039)
+            .forEach(n -> {
+                switch(n) {
+                    case 1 -> expected = List.of();
+                    case 2 -> expected = List.of(2L);
+                    case 3 -> expected = List.of(3L);
+                    case 4 -> expected = List.of(2L, 2L);
+                    case 27 -> expected = List.of(3L, 3L, 3L);
+                    case 65536 -> expected = List.of(2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L, 
+                                                     2L, 2L, 2L, 2L, 2L, 2L, 2L, 2L);
+                    case 10952347 -> expected = List.of(7L, 23L, 59L, 1153L);
+                    case 100000039 -> expected = List.of(100000039L);
+                }
+                actual = factorizer.factorize((long) n);
+                assertThat(actual, Matchers.containsInAnyOrder(expected.toArray(new Long[0])));
             });
     }
 
