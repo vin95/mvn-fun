@@ -1,8 +1,6 @@
-package com.mycompany.app;
+package de.factorizer;
 
 import java.util.List;
-
-import com.mycompany.app.FactorizerImpl;
 
 public interface Factorizer {
 

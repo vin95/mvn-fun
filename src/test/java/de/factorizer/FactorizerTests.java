@@ -1,4 +1,4 @@
-package com.mycompany.app;
+package de.factorizer;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -9,9 +9,9 @@ import org.junit.jupiter.api.Order;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertIterableEquals;
 
-// import org.hamcrest.Matchers;
-// import static org.hamcrest.Matchers.containsInAnyOrder;
-// import static org.hamcrest.MatcherAssert.assertThat;
+import org.hamcrest.Matchers;
+import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.MatcherAssert.assertThat;
 
 
 public class FactorizerTests {

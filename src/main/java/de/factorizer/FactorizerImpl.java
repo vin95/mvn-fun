@@ -1,4 +1,4 @@
-package com.mycompany.app;
+package de.factorizer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,7 +64,7 @@ public class FactorizerImpl implements Factorizer {
         }
         return factors;
     }
-    
+
     private Long parseNumber(String input) {
         try {
             return Long.parseLong(input);
